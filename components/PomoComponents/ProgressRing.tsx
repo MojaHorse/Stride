@@ -19,12 +19,12 @@ const ProgressRing: React.FC<Props> = ({
     size,
     segments,
     progress,
-    rectWidth = 20,
-    rectHeight = 10,
-    rx = 4,
-    ry = 8,
+    rectWidth = 25,
+    rectHeight = 9,
+    rx = 3,
+    ry = 10,
     activeColor = '#834BDD',
-    inactiveColor = '#ccc',
+    inactiveColor = '#D9D9D9',
 }) => {
     const center = size / 2;
     const filledSegments = Math.floor(progress * segments);

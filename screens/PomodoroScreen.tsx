@@ -38,8 +38,7 @@ export default function PomodoroScreen() {
                     <Text style={styles.headerLabel}>Pomodoro</Text>
                 </View>
 
-                {/* Timer */}
-                <PomodoroTimer />
+
 
                 {/* Task Description */}
                 <View key={task.id} style={styles.descriptionBox}>
@@ -53,13 +52,16 @@ export default function PomodoroScreen() {
                     </View>
                 </View>
 
+                {/* Timer */}
+                <PomodoroTimer />
+
                 {/* Action Buttons */}
                 <View style={styles.buttonContainer}>
                     <TouchableOpacity style={styles.button}>
                         <Text style={styles.buttonText}>Pause</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.button}>
-                        <Text style={styles.buttonText}>Focus</Text>
+                    <TouchableOpacity style={styles.Focusbutton}>
+                        <Text style={styles.FocusbuttonText}>Focus</Text>
                     </TouchableOpacity>
                 </View>
             </ScrollView>
@@ -94,7 +96,8 @@ const styles = StyleSheet.create({
         color: '#333',
     },
     descriptionBox: {
-        marginTop: 20,
+        marginTop: 40,
+        marginBottom: 20,
         padding: 16,
         backgroundColor: '#f9f9f9',
         borderRadius: 12,
@@ -126,17 +129,38 @@ const styles = StyleSheet.create({
     buttonContainer: {
         flexDirection: 'row',
         justifyContent: 'space-evenly',
-        marginTop: 24,
+        marginTop: 90,
     },
     button: {
         backgroundColor: '#834BDD',
         paddingVertical: 10,
         paddingHorizontal: 24,
-        borderRadius: 8,
+        borderRadius: 20,
+        width: 150,
+        height: 42,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    Focusbutton: {
+        backgroundColor: '#fff',
+        paddingVertical: 10,
+        paddingHorizontal: 24,
+        borderRadius: 20,
+        borderColor: '#555555',
+        borderWidth: 2,
+        width: 150,
+        height: 42,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     buttonText: {
         fontSize: 16,
         color: '#fff',
-        fontFamily: 'Poppins-Medium',
+        fontFamily: 'DaysOne-Regular',
+    },
+    FocusbuttonText: {
+        fontSize: 16,
+        color: '#555555',
+        fontFamily: 'DaysOne-Regular',
     },
 });

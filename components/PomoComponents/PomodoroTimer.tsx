@@ -1,22 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { Easing, useSharedValue, useAnimatedProps, withTiming } from 'react-native-reanimated';
 
-import ProgressRing from './ProgressRing'; // Make sure path is correct
-import BreakCircle from './BreakCircle';   // Make sure path is correct
+import ProgressRing from './ProgressRing';
+import BreakCircle from './BreakCircle';
 
-const { width } = Dimensions.get('window');
-const PADDING = 24; // extra space around the ring
-
-// Sizing constants
-const SIZE = width * 0.70 + PADDING * 2;
-const INNER_SIZE = width * 0.74;
+// Fixed square size
+const SIZE = 340;
+const PADDING = 24;
+const INNER_SIZE = SIZE - PADDING * 2;
 const STROKE_WIDTH = 10;
 const RADIUS = (INNER_SIZE - STROKE_WIDTH) / 2;
-const RADIUS2 = RADIUS - 16; // Slightly smaller break circle
+const RADIUS2 = RADIUS - 20;
 
-// Pomodoro timing constants (can be made props later)
 const SEGMENTS = 60;
 const SESSION_DURATION = 0.1 * 60;
 const BREAK_DURATION = 0.3 * 60;
@@ -52,7 +49,6 @@ export default function PomodoroTimer() {
                 return prev + 1;
             });
         }, 1000);
-
         return () => clearInterval(interval);
     }, [isBreak]);
 
@@ -107,25 +103,26 @@ export default function PomodoroTimer() {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        paddingVertical: 40,
         backgroundColor: '#fff',
     },
     svgWrapper: {
-        padding: 20,
+        width: SIZE,
+        height: SIZE,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     center: {
         position: 'absolute',
         alignItems: 'center',
         justifyContent: 'center',
-        transform: [{ translateY: -30 }],
     },
     time: {
-        fontSize: 48,
+        fontSize: 58,
         fontWeight: '700',
         marginBottom: 4,
+        fontFamily: 'DaysOne-Regular',
     },
     sessionText: {
         marginTop: 10,

@@ -10,6 +10,7 @@ export default function App() {
         'Poppins-Regular': require('./assets/Poppins/Poppins-Regular.ttf'),
         'Poppins-Bold': require('./assets/Poppins/Poppins-Bold.ttf'),
         'Poppins-Medium': require('./assets/Poppins/Poppins-Medium.ttf'),
+        'DaysOne-Regular': require('./assets/Days_One/DaysOne-Regular.ttf'),
     });
 
     if (!fontsLoaded) return null;
